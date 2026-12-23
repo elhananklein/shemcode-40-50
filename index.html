@@ -86,20 +86,82 @@
                     🎉 חגיגות יומולדת 50 & 40 משפחתיות 🎉
                 </div>
                 <h1 class="text-3xl font-black text-slate-900 tracking-tight">שם קוד משפחתי</h1>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">2 קבוצות • משחק מקומי על מכשיר אחד</p>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">12 משתתפים • 2 קבוצות • סנכרון מלא בזמן אמת</p>
             </div>
 
             <!-- מצב טעינה / חיבור -->
-            <div id="auth-status" class="hidden text-center text-xs font-bold text-slate-500 bg-stone-100 py-2.5 px-3 rounded-xl">
-                משחק מקומי — בלי חדר ובלי סנכרון
+            <div id="auth-status" class="text-center text-xs font-bold text-slate-500 bg-stone-100 py-2.5 px-3 rounded-xl">
+                מתחבר לשרת הסנכרון...
             </div>
 
             <!-- טופס הצטרפות / יצירה -->
-            <div id="lobby-form" class="flex flex-col gap-4">
-                <p class="text-sm font-bold text-slate-600 text-center leading-relaxed">
-                    משחקים יחד סביב מכשיר אחד.<br>
-                    המרגל מציץ במפתח עם כפתור ״מפתח מרגל״, נותן רמז, מסתיר — והקבוצה לוחצת על הקלפים.
-                </p>
+            <div id="lobby-form" class="hidden flex-col gap-4">
+                
+                <!-- שם המשתתף -->
+                <div>
+                    <label class="block text-xs font-black text-slate-600 mb-1">השם שלך:</label>
+                    <input id="player-name" type="text" placeholder="למשל: דני, מיכל, רועי..." maxlength="16"
+                        class="w-full px-4 py-2.5 rounded-xl border-2 border-stone-200 font-bold text-slate-800 focus:outline-none focus:border-slate-800 bg-stone-50">
+                </div>
+
+                <!-- בחירת קבוצה -->
+                <div>
+                    <label class="block text-xs font-black text-slate-600 mb-1">באיזו קבוצה אתה?</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="pick-red" onclick="selectTeam('red')"
+                            class="py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-spy-redLight border-spy-red text-spy-redDark ring-2 ring-spy-red/30">
+                            🔴 קבוצה אדומה
+                        </button>
+                        <button type="button" id="pick-blue" onclick="selectTeam('blue')"
+                            class="py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-white border-stone-200 text-slate-600">
+                            🔵 קבוצה כחולה
+                        </button>
+                    </div>
+                </div>
+
+                <!-- בחירת תפקיד (3 אפשרויות ברורות) -->
+                <div>
+                    <label class="block text-xs font-black text-slate-600 mb-1.5">התפקיד שלך במשחק:</label>
+                    <div class="flex flex-col gap-2">
+                        <button type="button" id="role-btn-player" onclick="selectRole('player')"
+                            class="flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-slate-900 border-slate-900 text-white">
+                            <div>
+                                <span class="font-black text-sm block">👥 שחקן (צופה בלבד)</span>
+                                <span class="text-[11px] opacity-80">רואה את הלוח והרמזים, בלי יכולת ללחוץ בטעות.</span>
+                            </div>
+                        </button>
+                        <button type="button" id="role-btn-clicker" onclick="selectRole('clicker')"
+                            class="flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-white border-stone-200 text-slate-700">
+                            <div>
+                                <span class="font-black text-sm block">👆 מסמן רשמי (היחיד שלוחץ)</span>
+                                <span class="text-[11px] text-slate-500">מורשה ללחוץ ולחשוף קלפים עבור הקבוצה.</span>
+                            </div>
+                        </button>
+                        <button type="button" id="role-btn-spymaster" onclick="selectRole('spymaster')"
+                            class="flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-white border-stone-200 text-slate-700">
+                            <div>
+                                <span class="font-black text-sm block">🕵️ מרגל (רואה צבעים)</span>
+                                <span class="text-[11px] text-slate-500">רואה את מפת המפתח הסודית ונותן רמזים.</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-stone-200"></div>
+
+                <!-- הצטרפות לחדר קיים -->
+                <div class="flex gap-2">
+                    <input id="room-code-input" type="tel" maxlength="4" placeholder="קוד חדר (4 ספרות)"
+                        class="flex-1 px-4 py-2.5 rounded-xl border-2 border-stone-200 font-black text-center tracking-widest text-lg focus:outline-none focus:border-slate-800 bg-stone-50">
+                    <button type="button" onclick="joinRoom()"
+                        class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm transition active:scale-95 whitespace-nowrap">
+                        הצטרף לחדר
+                    </button>
+                </div>
+
+                <div class="text-center text-xs font-bold text-stone-400">— או —</div>
+
+                <!-- יצירת חדר חדש -->
                 <div class="flex flex-col gap-2 bg-stone-50 p-3 rounded-2xl border border-stone-200">
                     <label class="text-xs font-black text-slate-600">סוג המילים בלוח:</label>
                     <select id="word-pack-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 font-bold text-sm bg-white focus:outline-none">
@@ -109,28 +171,29 @@
                     </select>
                     <button type="button" onclick="createRoom()"
                         class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black text-base transition active:scale-95 shadow-sm">
-                        התחל משחק חדש ✨
-                    </button>
-                    <button type="button" id="btn-continue" onclick="continueGame()"
-                        class="hidden w-full py-2.5 rounded-xl bg-slate-900 text-white font-black text-sm transition active:scale-95">
-                        המשך את המשחק הקודם ▶️
+                        צור חדר משחק חדש ✨
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- מסך 2: מסך המשחק המקומי -->
+    <!-- מסך 2: מסך המשחק המסונכרן -->
     <div id="game-screen" class="hidden flex-col min-h-screen pb-6">
         
         <!-- סרגל עליון -->
         <header class="w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200 sticky top-0 z-30">
             <div class="max-w-4xl mx-auto px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2">
-                <!-- כותרת + מפתח מרגל -->
+                <!-- קוד חדר + כפתור שיתוף + משתתפים -->
                 <div class="flex items-center gap-1.5">
-                    <span class="bg-slate-900 text-white px-2.5 py-1.5 rounded-xl font-black text-xs sm:text-sm">שם קוד משפחתי</span>
-                    <button id="btn-spy-toggle" onclick="toggleSpymaster()" class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 px-2.5 py-1.5 rounded-xl font-black text-xs active:scale-95 transition">
-                        🕵️ מפתח מרגל
+                    <button onclick="copyShareLink()" title="העתק קישור שיתוף לוואטסאפ"
+                        class="flex items-center gap-1.5 bg-slate-900 text-white px-2.5 py-1.5 rounded-xl font-black text-xs sm:text-sm active:scale-95 transition">
+                        <span class="text-amber-400">חדר</span>
+                        <span id="header-room-code" class="tracking-widest">----</span>
+                        <span class="text-[11px] opacity-80">🔗</span>
+                    </button>
+                    <button onclick="openPlayersModal()" class="bg-stone-100 hover:bg-stone-200 border border-stone-300 text-slate-800 px-2.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1">
+                        👥 <span id="players-count">0</span>
                     </button>
                 </div>
 
@@ -199,9 +262,13 @@
                 </form>
             </section>
 
-            <!-- פס הנחיה -->
-            <div class="flex items-center justify-center px-3 py-2 rounded-xl bg-white/80 border border-stone-200 text-xs font-bold text-slate-600 text-center">
-                <span id="hint-bar">המרגל נותן רמז, ואז הקבוצה לוחצת על קלפים לחשיפה</span>
+            <!-- פס סטטוס אישי לשחקן -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/80 border border-stone-200 text-xs font-bold">
+                <div class="flex items-center gap-2">
+                    <span id="my-badge-team" class="px-2 py-0.5 rounded-md font-black"></span>
+                    <span id="my-badge-role" class="text-slate-700"></span>
+                </div>
+                <div id="my-permission-badge" class="px-2.5 py-0.5 rounded-full font-black"></div>
             </div>
 
             <!-- לוח המשחק 5x5 -->
@@ -220,11 +287,33 @@
         </main>
     </div>
 
+    <!-- מודאל משתתפים בחדר -->
+    <div id="players-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 border-2 border-stone-200 animate-reveal">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-black text-slate-900">משתתפים בחדר</h3>
+                <button onclick="closePlayersModal()" class="text-slate-400 hover:text-slate-800 font-black text-lg">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-spy-redLight p-3 rounded-2xl border border-red-200">
+                    <h4 class="font-black text-spy-redDark mb-2">🔴 אדומה</h4>
+                    <ul id="list-red-players" class="space-y-1.5 font-bold text-slate-700"></ul>
+                </div>
+                <div class="bg-spy-blueLight p-3 rounded-2xl border border-blue-200">
+                    <h4 class="font-black text-spy-blueDark mb-2">🔵 כחולה</h4>
+                    <ul id="list-blue-players" class="space-y-1.5 font-bold text-slate-700"></ul>
+                </div>
+            </div>
+            <button onclick="copyShareLink()" class="mt-4 w-full py-2.5 rounded-xl bg-green-600 text-white font-black text-sm">📲 העתק קישור לוואטסאפ</button>
+            <button onclick="closePlayersModal()" class="mt-2 w-full py-2 rounded-xl bg-stone-100 text-slate-700 font-bold text-sm">סגור</button>
+        </div>
+    </div>
+
     <!-- מודאל משחק חדש -->
     <div id="new-game-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center border-2 border-stone-200 animate-reveal">
             <h3 class="text-xl font-black text-slate-900 mb-2">להתחיל משחק חדש?</h3>
-            <p class="text-xs font-medium text-slate-600 mb-4">25 מילים חדשות ומפת מפתח חדשה יוגרלו.</p>
+            <p class="text-xs font-medium text-slate-600 mb-4">25 מילים חדשות ומפת מפתח חדשה יוגרלו לכולם.</p>
             <select id="new-game-pack" class="w-full mb-4 px-3 py-2 rounded-xl border border-stone-300 font-bold text-sm bg-stone-50">
                 <option value="mixed">🎉 משפחה + יומולדת 50/40 + ישראליות</option>
                 <option value="family">🎂 מילות משפחה ויום הולדת בלבד</option>
@@ -250,8 +339,32 @@
         </div>
     </div>
 
-    <!-- משחק מקומי: בלי שרת ובלי סנכרון -->
-    <script>
+    <!-- Firebase SDK (Auth + Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * הגדרת Firebase:
+         * בסביבה הנוכחית ההגדרות מוזרקות אוטומטית דרך __firebase_config.
+         * כשאתה מעלה את הקובץ ל-Vercel או GitHub Pages, החלף את השורה הבאה באובייקט ההגדרות של פרויקט ה-Firebase שלך!
+         */
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyChqWPmZp68OE1CxQd8eFbHD1WYSvAWLMs",
+            authDomain: "shemcode-40-50.firebaseapp.com",
+            projectId: "shemcode-40-50",
+            storageBucket: "shemcode-40-50.firebasestorage.app",
+            messagingSenderId: "1044972688280",
+            appId: "1:1044972688280:web:52f8c4af58cd225464d1ed"
+        };
+
+        const firebaseConfig = (typeof __firebase_config !== 'undefined')
+            ? JSON.parse(__firebase_config)
+            : DEFAULT_FIREBASE_CONFIG;
+
+        const appId = (typeof __app_id !== 'undefined') ? __app_id : 'codenames-family-50-40';
+
         // מאגרי מילים עשירים
         const FAMILY_BIRTHDAY_WORDS = [
             "עוגה", "נרות", "הפתעה", "אחים", "סבא", "נכד", "נוסטלגיה", "קפה", "מנגל", "טיול",
@@ -269,16 +382,84 @@
             "חומוס", "פלאפל", "שקשוקה", "טחינה", "במבה", "מילקי", "כנרת", "אילת", "ירושלים", "תל אביב"
         ];
 
-
+        let app, auth, db;
+        let currentUser = null;
+        let currentRoomCode = null;
         let currentRoomData = null;
-        let spymasterView = false;
-        const STORAGE_KEY = 'shemcode-local-game-v1';
+        let unsubscribeRoom = null;
+        let unsubscribePlayers = null;
+
+        // פרופיל השחקן הנוכחי (תפקיד: 'player' | 'clicker' | 'spymaster')
+        let myProfile = { name: '', team: 'red', role: 'player' };
+
+        // בדיקת קוד חדר בכתובת האתר (?room=1234) למילוי אוטומטי מהוואטסאפ
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomFromUrl = urlParams.get('room');
+        if (roomFromUrl && /^\d{4}$/.test(roomFromUrl)) {
+            document.getElementById('room-code-input').value = roomFromUrl;
+        }
 
         window.showToast = function(text) {
             const el = document.getElementById('toast-msg');
             el.textContent = text;
             el.classList.remove('hidden');
             setTimeout(() => el.classList.add('hidden'), 2800);
+        };
+
+        async function initApp() {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                document.getElementById('auth-status').classList.add('hidden');
+                document.getElementById('lobby-form').classList.remove('hidden');
+                document.getElementById('lobby-form').classList.add('flex');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('auth-status').innerHTML =
+                    '⚠️ החיבור ל-Firebase נכשל (' + (err.code || err.message || 'שגיאה') + ').<br>' +
+                    'בדוק שהגדרות הפרויקט נכונות ושהכניסה האנונימית מופעלת.';
+            }
+        }
+        initApp();
+
+        window.selectTeam = function(team) {
+            myProfile.team = team;
+            const redBtn = document.getElementById('pick-red');
+            const blueBtn = document.getElementById('pick-blue');
+            if (team === 'red') {
+                redBtn.className = 'py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-spy-redLight border-spy-red text-spy-redDark ring-2 ring-spy-red/30';
+                blueBtn.className = 'py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-white border-stone-200 text-slate-600';
+            } else {
+                blueBtn.className = 'py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-spy-blueLight border-spy-blue text-spy-blueDark ring-2 ring-spy-blue/30';
+                redBtn.className = 'py-2.5 rounded-xl font-black text-sm border-2 transition-all bg-white border-stone-200 text-slate-600';
+            }
+        };
+
+        window.selectRole = function(role) {
+            myProfile.role = role;
+            const roles = ['player', 'clicker', 'spymaster'];
+            roles.forEach(r => {
+                const btn = document.getElementById(`role-btn-${r}`);
+                if (r === role) {
+                    if (r === 'spymaster') {
+                        btn.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-amber-400 border-amber-500 text-slate-900 shadow-sm';
+                    } else if (r === 'clicker') {
+                        btn.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-green-600 border-green-700 text-white shadow-sm';
+                    } else {
+                        btn.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-slate-900 border-slate-900 text-white shadow-sm';
+                    }
+                } else {
+                    btn.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-right transition-all bg-white border-stone-200 text-slate-700';
+                }
+            });
         };
 
         function shuffle(arr) {
@@ -321,66 +502,144 @@
             };
         }
 
-        function saveGame() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(currentRoomData)); } catch (e) {}
+        function readPlayerName() {
+            const name = document.getElementById('player-name').value.trim();
+            if (!name) {
+                showToast('אנא הכנס את השם שלך');
+                return false;
+            }
+            myProfile.name = name;
+            return true;
         }
 
-        function loadSavedGame() {
+        window.createRoom = async function() {
+            if (!currentUser || !readPlayerName()) return;
+            const packType = document.getElementById('word-pack-select').value;
+            const newState = generateBoard(packType);
+
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return null;
-                const data = JSON.parse(raw);
-                return (data && Array.isArray(data.board) && data.board.length === 25) ? data : null;
-            } catch (e) { return null; }
-        }
+                // בחר קוד חדר פנוי, כדי לא לדרוס חדר קיים (גם חדר ישן מאירוע קודם)
+                let code = null;
+                for (let attempt = 0; attempt < 20 && !code; attempt++) {
+                    const candidate = String(Math.floor(1000 + Math.random() * 9000));
+                    const candidateRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${candidate}`, 'state');
+                    const existing = await getDoc(candidateRef);
+                    if (!existing.exists()) code = candidate;
+                }
+                if (!code) { showToast('לא נמצא קוד חדר פנוי, נסה שוב'); return; }
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${code}`, 'state');
+                await setDoc(roomRef, { ...newState, roomCode: code, updatedAt: Date.now() });
+                await registerPlayerAndEnter(code);
+            } catch (err) {
+                console.error(err);
+                showToast('שגיאה ביצירת חדר: ' + (err.code || err.message || ''));
+            }
+        };
 
-        function enterGame() {
-            spymasterView = false;
-            updateSpyButton();
+        window.joinRoom = async function() {
+            if (!currentUser || !readPlayerName()) return;
+            const code = document.getElementById('room-code-input').value.trim();
+            if (!/^\d{4}$/.test(code)) {
+                showToast('הכנס קוד חדר בן 4 ספרות');
+                return;
+            }
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${code}`, 'state');
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) {
+                    showToast('חדר זה לא נמצא. בדוק את הקוד!');
+                    return;
+                }
+                await registerPlayerAndEnter(code);
+            } catch (err) {
+                console.error(err);
+                showToast('שגיאה בהצטרפות לחדר: ' + (err.code || err.message || ''));
+            }
+        };
+
+        async function registerPlayerAndEnter(code) {
+            currentRoomCode = code;
+            const playerRef = doc(db, 'artifacts', appId, 'public', 'data', `players_${code}`, currentUser.uid);
+            await setDoc(playerRef, {
+                name: myProfile.name,
+                team: myProfile.team,
+                role: myProfile.role,
+                joinedAt: Date.now()
+            });
+
             document.getElementById('lobby-screen').classList.add('hidden');
             document.getElementById('game-screen').classList.remove('hidden');
             document.getElementById('game-screen').classList.add('flex');
-            renderGame(currentRoomData);
+            document.getElementById('header-room-code').textContent = code;
+
+            updateMyBadgesUI();
+            listenToRoom(code);
         }
 
-        window.createRoom = function() {
-            const packType = document.getElementById('word-pack-select').value;
-            currentRoomData = generateBoard(packType);
-            saveGame();
-            enterGame();
-        };
+        function updateMyBadgesUI() {
+            const teamEl = document.getElementById('my-badge-team');
+            const roleEl = document.getElementById('my-badge-role');
+            const permEl = document.getElementById('my-permission-badge');
 
-        window.continueGame = function() {
-            const saved = loadSavedGame();
-            if (!saved) { showToast('אין משחק קודם לשחזר'); return; }
-            currentRoomData = saved;
-            enterGame();
-            if (currentRoomData.winner) showVictory(currentRoomData.winner, currentRoomData.winReason);
-        };
-
-        if (loadSavedGame()) {
-            document.getElementById('btn-continue').classList.remove('hidden');
-        }
-
-        function updateSpyButton() {
-            const btn = document.getElementById('btn-spy-toggle');
-            if (spymasterView) {
-                btn.textContent = '🙈 הסתר מפתח';
-                btn.className = 'bg-slate-900 hover:bg-slate-800 border border-slate-900 text-white px-2.5 py-1.5 rounded-xl font-black text-xs active:scale-95 transition';
+            if (myProfile.team === 'red') {
+                teamEl.textContent = '🔴 אדומה';
+                teamEl.className = 'px-2 py-0.5 rounded-md font-black bg-red-100 text-spy-redDark';
             } else {
-                btn.textContent = '🕵️ מפתח מרגל';
-                btn.className = 'bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 px-2.5 py-1.5 rounded-xl font-black text-xs active:scale-95 transition';
+                teamEl.textContent = '🔵 כחולה';
+                teamEl.className = 'px-2 py-0.5 rounded-md font-black bg-blue-100 text-spy-blueDark';
             }
-            document.getElementById('hint-bar').textContent = spymasterView
-                ? 'מצב מרגל: רואים את צבעי הקלפים. הסתירו את המפתח לפני שהקבוצה לוחצת!'
-                : 'המרגל נותן רמז, ואז הקבוצה לוחצת על קלפים לחשיפה';
+
+            if (myProfile.role === 'spymaster') {
+                roleEl.textContent = '🕵️ מרגל';
+                permEl.textContent = '👁️ מצב צפייה בצבעים';
+                permEl.className = 'px-2.5 py-0.5 rounded-full font-black bg-amber-100 text-amber-900 border border-amber-300';
+            } else if (myProfile.role === 'clicker') {
+                roleEl.textContent = '👆 מסמן רשמי';
+                permEl.textContent = '✅ מורשה לחשוף קלפים';
+                permEl.className = 'px-2.5 py-0.5 rounded-full font-black bg-green-100 text-green-800 border border-green-300';
+            } else {
+                roleEl.textContent = '👥 שחקן';
+                permEl.textContent = '🔒 מצב צפייה בלבד';
+                permEl.className = 'px-2.5 py-0.5 rounded-full font-black bg-stone-100 text-stone-600 border border-stone-300';
+            }
         }
 
-        window.toggleSpymaster = function() {
-            spymasterView = !spymasterView;
-            updateSpyButton();
-            if (currentRoomData) renderGame(currentRoomData);
-        };
+        function listenToRoom(code) {
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${code}`, 'state');
+            unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+                const prevWinner = currentRoomData?.winner;
+                currentRoomData = data;
+                renderGame(data);
+
+                if (data.winner && data.winner !== prevWinner) {
+                    showVictory(data.winner, data.winReason);
+                } else if (!data.winner) {
+                    document.getElementById('game-over-modal').classList.add('hidden');
+                }
+            }, (err) => console.error('Room listener error:', err));
+
+            const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `players_${code}`);
+            unsubscribePlayers = onSnapshot(playersCol, (snap) => {
+                const redList = document.getElementById('list-red-players');
+                const blueList = document.getElementById('list-blue-players');
+                redList.innerHTML = '';
+                blueList.innerHTML = '';
+                let count = 0;
+
+                snap.forEach(d => {
+                    count++;
+                    const p = d.data();
+                    const icon = p.role === 'spymaster' ? '🕵️' : (p.role === 'clicker' ? '👆' : '👥');
+                    const li = document.createElement('li');
+                    li.textContent = `${icon} ${p.name}`;
+                    if (p.team === 'red') redList.appendChild(li);
+                    else blueList.appendChild(li);
+                });
+                document.getElementById('players-count').textContent = count;
+            }, (err) => console.error('Players listener error:', err));
+        }
 
         function renderGame(data) {
             const redLeft = data.board.filter(c => c.type === 'red' && !c.revealed).length;
@@ -397,13 +656,13 @@
             if (data.currentTurn === 'red') {
                 banner.className = 'rounded-2xl p-3 shadow-sm border-2 transition-all flex flex-col gap-2 bg-spy-redLight border-spy-red text-spy-redDark';
                 dot.className = 'w-3.5 h-3.5 rounded-full bg-spy-red animate-pulse';
-                text.textContent = data.winner ? 'המשחק הסתיים' : 'תור הקבוצה האדומה';
+                text.textContent = 'תור הקבוצה האדומה';
                 redBox.className = 'flex items-center gap-1 px-2 py-1 rounded-lg bg-red-100 ring-2 ring-spy-red';
                 blueBox.className = 'flex items-center gap-1 px-2 py-1 rounded-lg opacity-50';
             } else {
                 banner.className = 'rounded-2xl p-3 shadow-sm border-2 transition-all flex flex-col gap-2 bg-spy-blueLight border-spy-blue text-spy-blueDark';
                 dot.className = 'w-3.5 h-3.5 rounded-full bg-spy-blue animate-pulse';
-                text.textContent = data.winner ? 'המשחק הסתיים' : 'תור הקבוצה הכחולה';
+                text.textContent = 'תור הקבוצה הכחולה';
                 blueBox.className = 'flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-100 ring-2 ring-spy-blue';
                 redBox.className = 'flex items-center gap-1 px-2 py-1 rounded-lg opacity-50';
             }
@@ -417,13 +676,17 @@
                 clueForm.classList.add('hidden');
             } else {
                 activeClueBox.classList.add('hidden');
-                if (!data.winner) clueForm.classList.remove('hidden');
-                else clueForm.classList.add('hidden');
+                if (myProfile.role === 'spymaster' && myProfile.team === data.currentTurn && !data.winner) {
+                    clueForm.classList.remove('hidden');
+                } else {
+                    clueForm.classList.add('hidden');
+                }
             }
-            document.getElementById('btn-end-turn').classList.toggle('hidden', !!data.winner);
 
             const boardEl = document.getElementById('game-board');
             boardEl.innerHTML = '';
+            const isSpy = myProfile.role === 'spymaster';
+            const canClick = myProfile.role === 'clicker';
 
             data.board.forEach((card, index) => {
                 const btn = document.createElement('button');
@@ -439,8 +702,8 @@
                     else cls += 'bg-spy-assassin border-black text-white';
                 } else {
                     cls += 'card-unrevealed text-slate-900 ';
-                    if (!spymasterView && !data.winner) cls += 'can-click cursor-pointer ';
-                    if (spymasterView) cls += `spymaster-${card.type}`;
+                    if (canClick) cls += 'can-click cursor-pointer ';
+                    if (isSpy) cls += `spymaster-${card.type}`;
                 }
                 btn.className = cls;
 
@@ -454,7 +717,7 @@
                     sk.className = 'text-[10px] mt-0.5';
                     sk.textContent = '💀';
                     btn.appendChild(sk);
-                } else if (!card.revealed && spymasterView && card.type === 'assassin') {
+                } else if (!card.revealed && isSpy && card.type === 'assassin') {
                     const sk = document.createElement('span');
                     sk.className = 'text-[10px] absolute top-0.5 left-1';
                     sk.textContent = '💀';
@@ -465,24 +728,15 @@
             });
         }
 
-        function applyState(next) {
-            const prevWinner = currentRoomData.winner;
-            currentRoomData = next;
-            saveGame();
-            renderGame(currentRoomData);
-            if (currentRoomData.winner && currentRoomData.winner !== prevWinner) {
-                showVictory(currentRoomData.winner, currentRoomData.winReason);
-            }
-        }
-
-        function handleCardClick(index) {
+        async function handleCardClick(index) {
             if (!currentRoomData || currentRoomData.winner) return;
-            if (spymasterView) {
-                showToast('המפתח גלוי! הסתירו אותו לפני לחיצה על קלף 🙈');
-                return;
-            }
             const card = currentRoomData.board[index];
             if (card.revealed) return;
+
+            if (myProfile.role !== 'clicker') {
+                showToast('רק "המסמן הרשמי" יכול לחשוף קלפים!');
+                return;
+            }
 
             const newBoard = [...currentRoomData.board];
             newBoard[index] = { ...card, revealed: true };
@@ -509,44 +763,82 @@
                 nextClue = null;
             }
 
-            applyState({ ...currentRoomData, board: newBoard, currentTurn: nextTurn, activeClue: nextClue, winner, winReason });
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${currentRoomCode}`, 'state');
+                await updateDoc(roomRef, {
+                    board: newBoard,
+                    currentTurn: nextTurn,
+                    activeClue: nextClue,
+                    winner,
+                    winReason,
+                    updatedAt: Date.now()
+                });
+            } catch (err) {
+                console.error(err);
+                showToast('שגיאה בעדכון הקלף');
+            }
         }
 
-        window.endTurn = function() {
+        window.endTurn = async function() {
             if (!currentRoomData || currentRoomData.winner) return;
             const nextTurn = currentRoomData.currentTurn === 'red' ? 'blue' : 'red';
-            applyState({ ...currentRoomData, currentTurn: nextTurn, activeClue: null });
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${currentRoomCode}`, 'state');
+            await updateDoc(roomRef, { currentTurn: nextTurn, activeClue: null });
         };
 
-        window.submitClue = function(e) {
+        window.submitClue = async function(e) {
             e.preventDefault();
             const word = document.getElementById('clue-input').value.trim();
             const count = document.getElementById('clue-count').value;
             if (!word) return;
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${currentRoomCode}`, 'state');
+            await updateDoc(roomRef, { activeClue: { word, count } });
             document.getElementById('clue-input').value = '';
-            applyState({ ...currentRoomData, activeClue: { word, count } });
         };
 
-        window.clearClue = function() {
-            applyState({ ...currentRoomData, activeClue: null });
+        window.clearClue = async function() {
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${currentRoomCode}`, 'state');
+            await updateDoc(roomRef, { activeClue: null });
         };
 
-        window.triggerNewGame = function() {
+        window.triggerNewGame = async function() {
             closeNewGameModal();
             document.getElementById('game-over-modal').classList.add('hidden');
             const packType = document.getElementById('new-game-pack').value;
-            spymasterView = false;
-            updateSpyButton();
-            applyState(generateBoard(packType));
+            const newState = generateBoard(packType);
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `rooms_${currentRoomCode}`, 'state');
+            await updateDoc(roomRef, { ...newState, updatedAt: Date.now() });
         };
 
-        window.leaveRoom = function() {
+        window.copyShareLink = function() {
+            const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomCode}`;
+            const msg = `בואו לשחק שם קוד משפחתי (חגיגות 50 ו-40)! 🎉\nקוד חדר: ${currentRoomCode}\nקישור ישיר:\n${shareUrl}`;
+            const el = document.createElement('textarea');
+            el.value = msg;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`קישור לחדר ${currentRoomCode} הועתק לוואטסאפ! 📲`);
+        };
+
+        window.leaveRoom = async function() {
+            if (unsubscribeRoom) unsubscribeRoom();
+            if (unsubscribePlayers) unsubscribePlayers();
+            if (currentRoomCode && currentUser) {
+                try {
+                    const playerRef = doc(db, 'artifacts', appId, 'public', 'data', `players_${currentRoomCode}`, currentUser.uid);
+                    await deleteDoc(playerRef);
+                } catch (e) {}
+            }
+            currentRoomCode = null;
+            currentRoomData = null;
             document.getElementById('game-screen').classList.add('hidden');
-            document.getElementById('game-screen').classList.remove('flex');
             document.getElementById('lobby-screen').classList.remove('hidden');
-            if (loadSavedGame()) document.getElementById('btn-continue').classList.remove('hidden');
         };
 
+        window.openPlayersModal = () => document.getElementById('players-modal').classList.remove('hidden');
+        window.closePlayersModal = () => document.getElementById('players-modal').classList.add('hidden');
         window.openNewGameModal = () => document.getElementById('new-game-modal').classList.remove('hidden');
         window.closeNewGameModal = () => document.getElementById('new-game-modal').classList.add('hidden');
         window.closeGameOverModal = () => document.getElementById('game-over-modal').classList.add('hidden');
